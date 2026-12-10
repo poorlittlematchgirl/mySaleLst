@@ -3,191 +3,257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>앨범 판매 안내</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<title></title>
 <style>
-:root{--bg:#fafaf7;--card:#fff;--text:#222;--sub:#8a8a85;--line:#e6e6e1;--accent:#3b5bdb;--ok:#2f9e44;--okbg:#e6f4ea;--soldbg:#eee;--chip:#ececf4}
-@media (prefers-color-scheme:dark){:root{--bg:#16171a;--card:#1f2024;--text:#ececec;--sub:#9a9aa0;--line:#33343a;--accent:#8ea2ff;--ok:#7bd88f;--okbg:#1e3a29;--soldbg:#2a2b30;--chip:#2a2b33}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;line-height:1.5}
-main{max-width:960px;margin:0 auto;padding:28px 16px 64px}
-h1{font-size:24px;margin:0 0 4px}
-h2{font-size:17px;margin:36px 0 12px}
-.meta{color:var(--sub);font-size:13px}
-.notice{margin-top:10px;font-weight:600}
-.demo{background:#fff3bf;color:#5c4a00;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.card.sold{opacity:.55}
-.thumb{aspect-ratio:1/1;background:var(--soldbg);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:13px}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.body{padding:12px 14px 14px}
-.name{font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.badge{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--okbg);color:var(--ok);white-space:nowrap}
-.badge.sold{background:var(--soldbg);color:var(--sub)}
-.row{display:flex;justify-content:space-between;font-size:14px;margin-top:6px}
-.row span:first-child{color:var(--sub)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.chip{border:1px solid var(--line);background:var(--chip);color:var(--text);padding:5px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer}
-.pc .thumb{aspect-ratio:2/3}
-.pc .cap{padding:8px 10px;font-size:13px}
-.pc .cap small{display:block;color:var(--sub)}
-.empty{color:var(--sub);font-size:14px;padding:20px 0}
-#lb{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
-#lb.on{display:flex}
-#lb img{max-width:100%;max-height:100%;border-radius:10px}
-#lb .ph{color:#fff;font-size:15px}
+    :root{--bg:#fafaf7;--card:#fff;--text:#222;--sub:#8a8a85;--line:#e6e6e1;--accent:#3b5bdb;--ok:#2f9e44;--okbg:#e6f4ea;--soldbg:#eee;--chip:#ececf4;--onHandbg:#7bd88f}
+    @media (prefers-color-scheme:dark){:root{--bg:#16171a;--card:#1f2024;--text:#ececec;--sub:#9a9aa0;--line:#33343a;--accent:#8ea2ff;--ok:#7bd88f;--okbg:#1e3a29;--soldbg:#2a2b30;--onHandbg:#008b2a;--chip:#2a2b33}}
+    
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard Variable", Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;line-height:1.5}
+    main{max-width:960px;margin:0 auto;padding:28px 16px 64px}
+
+    h1{font-size:24px;margin:0 0 4px}
+    h2{font-size:17px;margin:36px 0 12px}
+
+    .meta{color:var(--sub);font-size:13px}
+    .notice{margin-top:10px;font-weight:400}
+    .demo{background:#fff3bf;color:#5c4a00;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:14px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+    .card.sold{opacity:.55}
+    .thumb{aspect-ratio:1/1;background:var(--soldbg);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:13px}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .body{padding:12px 14px 14px}
+    .name{font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+    .badge{white-space:nowrap}
+    .badge.onHand{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--okbg);color:var(--ok)}
+
+    .row{display:flex;justify-content:space-between;font-size:14px;margin-top:6px}
+    .row span:first-child{color:var(--sub)}
+
+    .contact{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--sub)}
+    .contact a{display:inline-flex;width:28px;height:28px;border-radius:50%;overflow:hidden;line-height:0}
+    .contact svg{width:28px;height:28px}
+    
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .chip{border:1px solid var(--line);background:var(--chip);color:var(--text);padding:5px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit}
+    .chip.on{background:var(--ok);border-color:var(--ok);color:#fff}
+    
+    .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+    .pc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer}
+    .pc .thumb{aspect-ratio:2/3}
+    .pc .cap{padding:8px 10px;font-size:13px}
+    .pc .cap small{display:block;color:var(--sub)}
+    .pc .contact{margin-top:8px}
+    
+    .lang{display:flex;gap:6px;margin:0 0 12px;justify-content:flex-end}
+    .empty{color:var(--sub);font-size:14px;padding:20px 0}
+    
+    #lb{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+    #lb.on{display:flex}
+    #lb img{max-width:100%;max-height:100%;border-radius:10px}
+    #lb .ph{color:#fff;font-size:15px}
 </style>
 </head>
 <body>
 <main>
-  <div id="demo" class="demo" hidden>데모 데이터입니다. 아래 SHEET_CSV_URL 에 구글 시트 주소를 넣으면 실제 데이터로 바뀝니다.</div>
-  <h1>앨범 판매 안내</h1>
-  <div class="meta" id="updated"></div>
-  <div class="notice" id="notice"></div>
+    <div class="lang" id="lang"></div>
+    <div id="demo" class="demo" hidden></div>
+    <h1 id="title"></h1>
+    <div class="meta" id="updated"></div>
+    <div class="notice" id="notice"></div>
 
-  <h2>판매 물품</h2>
-  <div class="grid" id="products"></div>
+    <h2 id="h-items"></h2>
+    <div class="grid" id="products"></div>
 
-  <h2>미공포 / 특전</h2>
-  <div class="chips" id="chips"></div>
-  <div class="pgrid" id="photos"></div>
-  <div class="empty" id="noitems" hidden>아직 등록된 미공포가 없어요.</div>
+    <h2 id="h-photos"></h2>
+    <div class="chips" id="chips"></div>
+    <div class="pgrid" id="photos"></div>
+    <div class="empty" id="noitems" hidden></div>
 </main>
 <div id="lb"></div>
 
 <script>
-// ===== 설정 =====
-// 구글 시트: 파일 → 공유 → 웹에 게시 → '판매 안내' 시트 선택, 형식 CSV → 나온 주소를 아래에 붙여넣기
-const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT6xIolcVDzWpL9zDOdJ0I51VvviauSEekBmrtbu3-MqeAzIQvVkmpKfr5HeSUz5Q/pub?gid=1760081328&single=true&output=csv";
-// 이미지 파일 위치 (시트 '이미지' 칸에 파일명만 적으면 이 폴더에서 찾음. http로 시작하면 그대로 사용)
-const IMAGE_BASE = "images/";
 
-// ===== 데모 데이터 (SHEET_CSV_URL 이 비어있을 때만 사용) =====
-const DEMO = {
-  updated: "2026-12-10",
-  notice: "구매 문의: 트위터 DM / 카톡",
-  products: [
-    {"버전":"포토북 초판","낱장가":"8,000원","세트 구성":"2장","세트가":"15,000원","재고":"있음","이미지":""},
-    {"버전":"쥬얼","낱장가":"7,000원","세트 구성":"6장","세트가":"39,000원","재고":"있음","이미지":""},
-    {"버전":"미니박스","낱장가":"7,000원","세트 구성":"6장","세트가":"39,000원","재고":"품절","이미지":""},
-    {"버전":"스미니","낱장가":"7,000원","세트 구성":"6장","세트가":"39,000원","재고":"있음","이미지":""}
-  ],
-  items: [
-    {"버전":"쥬얼","음반사":"음반사A","미공포 내용":"멤버A 폴라 포카","이미지":""},
-    {"버전":"쥬얼","음반사":"음반사B","미공포 내용":"멤버B 컨셉 포카","이미지":""},
-    {"버전":"스미니","음반사":"음반사A","미공포 내용":"멤버C 미공포 포카","이미지":""}
-  ]
-};
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSEiPCMtpkbGT8QnN29rFKdK-KhHx8Wgx1k0e5teQzd5ehZmtM9kJTdZjZ9V4mQhA/pub?gid=2036711463&single=true&output=csv";
+    const IMAGE_BASE = "images/";
+    const TWITTER_URL = "https://x.com/yangdojunmun";
+    const KAKAO_URL = "https://open.kakao.com/o/sWH0yQhi";
 
-// ===== CSV 파싱 =====
-function parseCSV(text){
-  const rows=[];let row=[],cur="",q=false;
-  for(let i=0;i<text.length;i++){
-    const c=text[i];
-    if(q){ if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
-    else if(c==='"') q=true;
-    else if(c===','){ row.push(cur);cur=""; }
-    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n')i++; row.push(cur);cur="";rows.push(row);row=[]; }
-    else cur+=c;
-  }
-  if(cur!==""||row.length){row.push(cur);rows.push(row);}
-  return rows;
-}
-function tableFrom(rows,keyHeader){
-  const h=rows.findIndex(r=>r.map(s=>s.trim()).includes(keyHeader));
-  if(h<0) return [];
-  const names=rows[h].map(s=>s.trim());
-  const out=[];
-  for(let i=h+1;i<rows.length;i++){
-    const r=rows[i];
-    if(!r.some(s=>s.trim()!=="")) { if(keyHeader==="낱장가") break; else continue; }
-    if(keyHeader==="낱장가" && !(r[0]||"").trim()) break;
-    const o={}; names.forEach((n,k)=>{ if(n) o[n]=(r[k]||"").trim(); });
-    out.push(o);
-  }
-  return out;
-}
-function fromSheet(text){
-  const rows=parseCSV(text);
-  const u=rows.find(r=>(r[0]||"").trim()==="마지막 수정");
-  const n=rows.find(r=>(r[0]||"").startsWith("구매 문의"));
-  return {
-    updated:u?(u[1]||"").trim():"",
-    notice:n?n[0].trim():"",
-    products:tableFrom(rows,"낱장가"),
-    items:tableFrom(rows,"미공포 내용")
-  };
-}
 
-// ===== 화면 =====
-function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
-function imgSrc(f){ if(!f) return ""; return /^https?:/.test(f)?f:IMAGE_BASE+f; }
-function thumb(file,label){
-  const t=el("div","thumb");
-  const src=imgSrc(file);
-  if(src){const i=document.createElement("img");i.loading="lazy";i.alt=label||"";i.src=src;i.onerror=()=>{t.textContent="이미지 준비중";};t.appendChild(i);}
-  else t.textContent="이미지 준비중";
-  return t;
-}
-function renderProducts(list){
-  const box=document.getElementById("products");box.innerHTML="";
-  list.forEach(p=>{
-    const sold=p["재고"]==="품절";
-    const c=el("div","card"+(sold?" sold":""));
-    c.appendChild(thumb(p["이미지"],p["버전"]));
-    const b=el("div","body");
-    const n=el("div","name");n.appendChild(el("span","",p["버전"]));
-    n.appendChild(el("span","badge"+(sold?" sold":""),sold?"품절":"재고 있음"));
-    b.appendChild(n);
-    [["낱장",p["낱장가"]],["세트"+(p["세트 구성"]?" ("+p["세트 구성"]+")":""),p["세트가"]]].forEach(([k,v])=>{
-      const r=el("div","row");r.appendChild(el("span","",k));r.appendChild(el("span","",v||"-"));b.appendChild(r);
+    // ===== 다국어 =====
+    const I18N={
+    ko:{label:"한국어",title:"미개봉 앨범 / 미공포 판매",items:"앨범",photos:"미공포",all:"전체",single:"낱장",set:"세트",inStock:"",onHand:"현물보유",contact:"문의하기",updated:"마지막 수정 ",noimg:"이미지 준비중",noitems:"아직 등록된 미공포가 없어요.",fail:"데이터를 불러오지 못했어요. 잠시 후 다시 시도해주세요.",notice:"",currency:"원",setUnit:n=>n+"장",demo:"음반사에서 배송 준비중인 앨범은 저도 배송일정 몰라요!"},
+
+    en:{label:"English",title:"WTS Sealed album / POB",items:"Sealed album",photos:"POB",all:"All",single:"Single",set:"Set",inStock:"",onHand:"On Hand",contact:"Inquire",updated:"Last updated ",noimg:"Image coming soon",noitems:"Nothing listed yet.",fail:"Couldn’t load data. Please try again later.",
+    notice:"Inquiries: Twitter(<a href='https://x.com/yangdojunmun' target='_blank' rel='noopener noreferrer'>@yangdojunmun</a>) DM <br> KakaoTalk <a href='https://open.kakao.com/o/sWH0yQhi' target='_blank' rel='noopener noreferrer'>https://open.kakao.com/o/sWH0yQhi</a><br>How I ship : 일반 택배, 준등기, GS25 반값택배, CU 끼리택배",
+    currency:" KRW",setUnit:n=>n+" pcs",demo:"ngl i have zero clue when the ones still 'preparing for shipment' at the store are gonna arrive:) i'll update u as soon as they ship"},
+    };
+    const VERSION_NAMES={
+    en:{"포토북 초판":"Photobook (1st Press)","쥬얼":"Jewel","미니박스":"Mini Box","스미니":"SMini"},
+    };
+    function pickLang(){
+    let saved=null; try{saved=localStorage.getItem("lang");}catch(e){}
+    if(saved&&I18N[saved]) return saved;
+    const n=(navigator.language||"ko").toLowerCase();
+    return n.startsWith("en")?"en":"ko";
+    }
+    let LANG=pickLang(), DATA=null;
+    const t=k=>I18N[LANG][k];
+    const vName=v=>(VERSION_NAMES[LANG]&&VERSION_NAMES[LANG][v])||v;
+    const fmtPrice=p=>p?(p.endsWith("원")?p.slice(0,-1)+t("currency"):p):"-";
+    const fmtSet=s=>{const m=(s||"").match(/\d+/);return m?t("setUnit")(m[0]):(s||"");};
+    const itemText=i=>(LANG!=="ko"&&i["미공포 내용_"+LANG])||i["미공포 내용"];
+    function setLang(l){LANG=l;try{localStorage.setItem("lang",l);}catch(e){} document.documentElement.lang=l; applyStatic(); if(DATA) render(DATA);}
+    function applyStatic(){
+    document.title=t("title");
+    document.getElementById("title").textContent=t("title");
+    document.getElementById("h-items").textContent=t("items");
+    document.getElementById("h-photos").textContent=t("photos");
+    document.getElementById("noitems").textContent=t("noitems");
+    document.getElementById("demo").textContent=t("demo");
+    const box=document.getElementById("lang");box.innerHTML="";
+    Object.keys(I18N).forEach(l=>{const b=el("button","chip"+(l===LANG?" on":""),I18N[l].label);b.onclick=()=>setLang(l);box.appendChild(b);});
+    }
+
+    // ===== CSV 파싱 =====
+    function parseCSV(text){
+    const rows=[];let row=[],cur="",q=false;
+    for(let i=0;i<text.length;i++){
+        const c=text[i];
+        if(q){ if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+        else if(c==='"') q=true;
+        else if(c===','){ row.push(cur);cur=""; }
+        else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n')i++; row.push(cur);cur="";rows.push(row);row=[]; }
+        else cur+=c;
+    }
+    if(cur!==""||row.length){row.push(cur);rows.push(row);}
+    return rows;
+    }
+    function tableFrom(rows,keyHeader){
+    const h=rows.findIndex(r=>r.map(s=>s.trim()).includes(keyHeader));
+    if(h<0) return [];
+    const names=rows[h].map(s=>s.trim());
+    const out=[];
+    for(let i=h+1;i<rows.length;i++){
+        const r=rows[i];
+        if(!r.some(s=>s.trim()!=="")) { if(keyHeader==="낱장가") break; else continue; }
+        if(keyHeader==="낱장가" && !(r[0]||"").trim()) break;
+        const o={}; names.forEach((n,k)=>{ if(n) o[n]=(r[k]||"").trim(); });
+        out.push(o);
+    }
+    return out;
+    }
+    function fromSheet(text){
+    const rows=parseCSV(text);
+    const u=rows.find(r=>(r[0]||"").trim()==="마지막 수정");
+    const n=rows.find(r=>(r[0]||"").startsWith("구매 문의"));
+    const link=label=>{const r=rows.find(r=>(r[0]||"").trim()===label);return r?(r[1]||"").trim():"";};
+    return {
+        updated:u?(u[1]||"").trim():"",
+        notice:n?n[0].trim():"",
+        links:{twitter:link("트위터 링크"),kakao:link("카카오톡 링크")},
+        products:tableFrom(rows,"낱장가"),
+        items:tableFrom(rows,"미공포 내용")
+    };
+    }
+
+    // ===== 문의하기 (트위터 / 카카오톡 아이콘) =====
+    let LINKS={twitter:TWITTER_URL,kakao:KAKAO_URL};
+    const ICON_X='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#111"/><path d="M10.5 9.5l11 13M21.5 9.5l-11 13" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>';
+    const ICON_KAKAO='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#FEE500"/><path d="M16 8.5c-4.7 0-8.5 3-8.5 6.7 0 2.4 1.6 4.5 4 5.7l-.9 3.2a.4.4 0 0 0 .6.4l3.8-2.5c.3 0 .7.1 1 .1 4.7 0 8.5-3 8.5-6.7S20.7 8.5 16 8.5z" fill="#191919"/></svg>';
+    function contactRow(src){
+    // 상품/미공포 줄에 '트위터 링크', '카카오톡 링크' 칸 값이 있으면 그 값을 우선 사용, 없으면 기본 링크
+    const links={
+        twitter:(src&&src["트위터 링크"])||LINKS.twitter,
+        kakao:(src&&src["카카오톡 링크"])||LINKS.kakao
+    };
+    const items=[["twitter","X (Twitter)",ICON_X],["kakao","KakaoTalk",ICON_KAKAO]].filter(([k])=>/^https?:\/\//.test(links[k]||""));
+    if(!items.length) return null;
+    const d=el("div","contact");
+    d.appendChild(el("span","",t("contact")));
+    items.forEach(([k,label,svg])=>{
+        const a=document.createElement("a");
+        a.href=links[k];a.target="_blank";a.rel="noopener noreferrer";a.title=label;a.setAttribute("aria-label",label);
+        a.innerHTML=svg;d.appendChild(a);
     });
-    c.appendChild(b);box.appendChild(c);
-  });
-}
-let ITEMS=[],FILTER="전체";
-function lightbox(item){
-  const lb=document.getElementById("lb");lb.innerHTML="";
-  const src=imgSrc(item["이미지"]);
-  if(src){const i=document.createElement("img");i.src=src;i.alt=item["미공포 내용"];lb.appendChild(i);}
-  else lb.appendChild(el("div","ph",item["미공포 내용"]));
-  lb.classList.add("on");
-}
-document.getElementById("lb").onclick=e=>e.currentTarget.classList.remove("on");
-function renderItems(){
-  const versions=["전체",...new Set(ITEMS.map(i=>i["버전"]).filter(Boolean))];
-  const chips=document.getElementById("chips");chips.innerHTML="";
-  versions.forEach(v=>{const b=el("button","chip"+(v===FILTER?" on":""),v);b.onclick=()=>{FILTER=v;renderItems();};chips.appendChild(b);});
-  const box=document.getElementById("photos");box.innerHTML="";
-  const shown=ITEMS.filter(i=>FILTER==="전체"||i["버전"]===FILTER);
-  document.getElementById("noitems").hidden=shown.length>0;
-  shown.forEach(it=>{
-    const c=el("div","pc");c.appendChild(thumb(it["이미지"],it["미공포 내용"]));
-    const cap=el("div","cap",it["미공포 내용"]);cap.appendChild(el("small","",[it["버전"],it["음반사"]].filter(Boolean).join(" · ")));
-    c.appendChild(cap);c.onclick=()=>lightbox(it);box.appendChild(c);
-  });
-}
-function render(d){
-  document.getElementById("updated").textContent=d.updated?"마지막 수정 "+d.updated:"";
-  document.getElementById("notice").textContent=d.notice||"";
-  renderProducts(d.products);
-  ITEMS=d.items.filter(i=>i["미공포 내용"]);
-  renderItems();
-}
-async function init(){
-  if(!SHEET_CSV_URL){document.getElementById("demo").hidden=false;render(DEMO);return;}
-  try{
-    const res=await fetch(SHEET_CSV_URL);
-    if(!res.ok) throw new Error(res.status);
-    render(fromSheet(await res.text()));
-  }catch(e){
-    document.getElementById("products").appendChild(el("div","empty","데이터를 불러오지 못했어요. 잠시 후 다시 시도해주세요."));
-  }
-}
-init();
+    d.onclick=e=>e.stopPropagation();
+    return d;
+    }
+
+    // ===== 화면 =====
+    function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+    function imgSrc(f){ if(!f) return ""; return /^https?:/.test(f)?f:IMAGE_BASE+f; }
+    function thumb(file,label){
+    const box=el("div","thumb");
+    const src=imgSrc(file);
+    if(src){const i=document.createElement("img");i.loading="lazy";i.alt=label||"";i.src=src;i.onerror=()=>{box.textContent=I18N[LANG].noimg;};box.appendChild(i);}
+    else box.textContent=I18N[LANG].noimg;
+    return box;
+    }
+    function renderProducts(list){
+    const box=document.getElementById("products");box.innerHTML="";
+    list.forEach(p=>{
+        const onHand=p["재고"]==="현물";
+        const c=el("div","card");
+        c.appendChild(thumb(p["이미지"],vName(p["버전"])));
+        const b=el("div","body");
+        const n=el("div","name");n.appendChild(el("span","",vName(p["버전"])));
+        n.appendChild(el("span",(onHand?"badge onHand":""),onHand?t("onHand"):t("inStock")));
+        b.appendChild(n);
+        [[t("single"),fmtPrice(p["낱장가"])],[t("set")+(p["세트 구성"]?" ("+fmtSet(p["세트 구성"])+")":""),fmtPrice(p["세트가"])]].forEach(([k,v])=>{
+        const r=el("div","row");r.appendChild(el("span","",k));r.appendChild(el("span","",v));b.appendChild(r);
+        });
+        const ct=contactRow(p); if(ct) b.appendChild(ct);
+        c.appendChild(b);box.appendChild(c);
+    });
+    }
+    let ITEMS=[],FILTER="전체";
+    function lightbox(item){
+    const lb=document.getElementById("lb");lb.innerHTML="";
+    const src=imgSrc(item["이미지"]);
+    if(src){const i=document.createElement("img");i.src=src;i.alt=itemText(item);lb.appendChild(i);}
+    else lb.appendChild(el("div","ph",itemText(item)));
+    lb.classList.add("on");
+    }
+    document.getElementById("lb").onclick=e=>e.currentTarget.classList.remove("on");
+    function renderItems(){
+    const versions=["전체",...new Set(ITEMS.map(i=>i["버전"]).filter(Boolean))];
+    if(!versions.includes(FILTER)) FILTER="전체";
+    const chips=document.getElementById("chips");chips.innerHTML="";
+    versions.forEach(v=>{const b=el("button","chip"+(v===FILTER?" on":""),v==="전체"?t("all"):vName(v));b.onclick=()=>{FILTER=v;renderItems();};chips.appendChild(b);});
+    const box=document.getElementById("photos");box.innerHTML="";
+    const shown=ITEMS.filter(i=>FILTER==="전체"||i["버전"]===FILTER);
+    document.getElementById("noitems").hidden=shown.length>0;
+    shown.forEach(it=>{
+        const c=el("div","pc");c.appendChild(thumb(it["이미지"],itemText(it)));
+        const cap=el("div","cap",itemText(it));cap.appendChild(el("small","",[vName(it["버전"]),it["음반사"]].filter(Boolean).join(" · ")));
+        const ct=contactRow(it); if(ct) cap.appendChild(ct);
+        c.appendChild(cap);c.onclick=()=>lightbox(it);box.appendChild(c);
+    });
+    }
+    function render(d){
+    LINKS={twitter:(d.links&&d.links.twitter)||TWITTER_URL,kakao:(d.links&&d.links.kakao)||KAKAO_URL};
+    document.getElementById("updated").textContent=d.updated?t("updated")+d.updated:"";
+    document.getElementById("notice").innerHTML=(LANG==="ko"?d.notice:"")||t("notice")||d.notice||"";
+    renderProducts(d.products);
+    DATA=d; ITEMS=d.items.filter(i=>i["미공포 내용"]);
+    renderItems();
+    }
+    async function init(){
+    document.documentElement.lang=LANG; applyStatic();
+    if(!SHEET_CSV_URL){document.getElementById("demo").hidden=false;render(DEMO);return;}
+    try{
+        const res=await fetch(SHEET_CSV_URL);
+        if(!res.ok) throw new Error(res.status);
+        render(fromSheet(await res.text()));
+    }catch(e){
+        document.getElementById("products").appendChild(el("div","empty",t("fail")));
+    }
+    }
+    init();
 </script>
 </body>
 </html>
